@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1c20"/>
+      <stop offset="1" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="55%">
+      <stop offset="0" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+  <path d="M146 132 C146 100 172 98 196 98 L316 98 C340 98 366 100 366 132 L366 238 C366 318 318 372 256 414 C194 372 146 318 146 238 Z" fill="#000" opacity="0.32" transform="translate(0 10)"/>
+  <path d="M146 132 C146 100 172 98 196 98 L316 98 C340 98 366 100 366 132 L366 238 C366 318 318 372 256 414 C194 372 146 318 146 238 Z" fill="url(#shield)" stroke="#d1fae5" stroke-opacity="0.45" stroke-width="5"/>
+  <polygon fill="#fafafa" points="256,148 276.6,204.2 336.5,206.8 289.9,243.3 306.1,300.8 256,268 205.9,300.8 222.1,243.3 175.5,206.8 235.4,204.2"/>
+  <rect x="208" y="334" width="96" height="14" rx="7" fill="#f59e0b"/>
+</svg>

@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-app: #09090b;
+  --color-card: #18181b;
+  --color-line: #27272a;
+  --color-brand: #10b981;
+  --color-gold: #f59e0b;
+  --color-danger: #ef4444;
+}
+
+@layer base {
+  html {
+    background-color: #09090b;
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #09090b;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [role='tab']:focus-visible,
+  [role='button']:focus-visible {
+    outline: 2px solid rgb(16 185 129 / 0.75);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgb(16 185 129 / 0.35);
+    color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .tactical-grid {
+    background-image:
+      linear-gradient(to right, rgb(39 39 42 / 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(39 39 42 / 0.55) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+
+  .hazard-stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      #f59e0b 0,
+      #f59e0b 10px,
+      #18181b 10px,
+      #18181b 20px
+    );
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: rgb(39 39 42 / 0.65);
+  }
+
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(82 82 91 / 0.35), transparent);
+    animation: skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}
