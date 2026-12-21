@@ -122,3 +122,10 @@ O motor cronometrado de simulado (execução em Modo Prova e o Novo Simulado Rá
 - Ícones em `public/` (192×192, 512×512, 512×512 maskable e apple-touch)
 - Safe areas respeitadas no topo (`env(safe-area-inset-top)`) e na navegação inferior (`env(safe-area-inset-bottom)`)
 - Fontes e assets principais entram no precache do service worker para uso offline
+
+## Deploy (GitHub Pages)
+
+- Site publicado em **https://b1on3.github.io/pwa-missao-pmpe2026/** a partir do repositório https://github.com/B1ON3/pwa-missao-pmpe2026
+- O workflow `.github/workflows/deploy.yml` roda a cada push na branch `main` (ou manualmente em Actions → "Deploy no GitHub Pages" → Run workflow): instala dependências com `npm ci`, roda `npm run build:ghpages`, empacota `dist/` e publica no GitHub Pages.
+- O script `build:ghpages` usa o modo `ghpages` do Vite (`vite build --mode ghpages`), que define `base = '/pwa-missao-pmpe2026/'`; o manifest, o service worker e os ícones do PWA são gerados com esse caminho. `npm run dev` e `npm run build` continuam usando a raiz `/`.
+- **Supabase no deploy**: o build lê as variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` de *Settings → Secrets and variables → Actions → Variables* (variables, não secrets). Sem elas, o site publicado abre com o aviso "Supabase não configurado". Depois de cadastrar as duas variables, rode o workflow novamente (Actions → Deploy no GitHub Pages → Run workflow) para gerar o build conectado.
