@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
+import { streakAtivo } from '../lib/streak'
 import type {
   Materia,
   Profile,
@@ -279,7 +280,7 @@ export default function Perfil() {
     user?.email?.trim().charAt(0) ||
     '?'
   ).toUpperCase()
-  const streak = profile?.streak_dias ?? 0
+  const streak = streakAtivo(profile?.streak_dias ?? 0, profile?.ultima_atividade ?? null)
   const xp = profile?.pontos_totais ?? 0
 
   async function confirmarSaida() {
@@ -855,7 +856,9 @@ function DuelCard({
             Streak
           </span>
           <span className="font-display text-sm font-bold text-zinc-50 tabular-nums">
-            {perfil ? `${perfil.streak_dias}d` : '–'}
+            {perfil
+              ? `${streakAtivo(perfil.streak_dias, perfil.ultima_atividade)}d`
+              : '–'}
           </span>
         </div>
       </div>

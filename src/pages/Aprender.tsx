@@ -17,6 +17,7 @@ import {
 import { useAuth } from '../contexts/AuthContext'
 import SessaoEstudo, { type ModoSessao } from '../components/SessaoEstudo'
 import { supabase } from '../lib/supabase'
+import { inicioDiaBrasiliaISO } from '../lib/streak'
 import type { Materia } from '../types/database'
 
 const META_QUESTOES = 10
@@ -27,11 +28,6 @@ type LoadStatus = 'loading' | 'ready' | 'error'
 interface ProgressoDiario {
   questoes: number
   flashcards: number
-}
-
-function inicioDoDiaISO(): string {
-  const agora = new Date()
-  return new Date(agora.getFullYear(), agora.getMonth(), agora.getDate()).toISOString()
 }
 
 /** Converte #RGB/#RRGGBB em rgba; se a cor não for hex, devolve a própria cor. */
@@ -133,7 +129,7 @@ export default function Aprender() {
   useEffect(() => {
     if (!user) return
     let cancelled = false
-    const desde = inicioDoDiaISO()
+    const desde = inicioDiaBrasiliaISO()
     setProgressoCarregando(true)
 
     Promise.all([

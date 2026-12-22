@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
+import { calcularNovoStreak } from '../lib/streak'
 import type { ExercicioPares, Flashcard, Questao, RevisaoSrs } from '../types/database'
 import FlashcardItem, { type DificuldadeFlashcard } from './exercicios/FlashcardItem'
 import ParesGame from './exercicios/ParesGame'
@@ -130,14 +131,6 @@ function intercalar(grupos: SessaoItem[][], limite: number): SessaoItem[] {
   }
 
   return resultado
-}
-
-function mesmoDiaLocal(a: Date, b: Date): boolean {
-  return (
-    a.getFullYear() === b.getFullYear() &&
-    a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate()
-  )
 }
 
 function intervaloDeDias(dias: number): string {
@@ -532,19 +525,10 @@ export default function SessaoEstudo({
     if (xp <= 0) return true
 
     try {
-      const agora = new Date()
-      const ultima = perfil.ultima ? new Date(perfil.ultima) : null
-      const primeiroEstudoHoje = !ultima || Number.isNaN(ultima.getTime()) || !mesmoDiaLocal(ultima, agora)
-
-      let streak = perfil.streak
-      let ultimaIso = perfil.ultima
-
-      if (primeiroEstudoHoje) {
-        const ontem = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() - 1)
-        const eraOntem = ultima !== null && !Number.isNaN(ultima.getTime()) && mesmoDiaLocal(ultima, ontem)
-        streak = eraOntem ? perfil.streak + 1 : 1
-        ultimaIso = agora.toISOString()
-      }
+      const { primeiroEstudoHoje, streak, ultima: ultimaIso } = calcularNovoStreak(
+        perfil.streak,
+        perfil.ultima,
+      )
 
       const pontos = perfil.pontos + xp
       const atualizacao = primeiroEstudoHoje

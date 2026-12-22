@@ -4,6 +4,7 @@ import { LoaderCircle } from 'lucide-react'
 import { BottomNav, type TabId } from './components/BottomNav'
 import { TopBar } from './components/TopBar'
 import { AuthProvider, useAuth } from './contexts/AuthContext'
+import { streakAtivo } from './lib/streak'
 import Aprender from './pages/Aprender'
 import Login from './pages/Login'
 import Perfil from './pages/Perfil'
@@ -64,7 +65,7 @@ function AppShell() {
 
       <TopBar
         title={TAB_TITLES[tab]}
-        streak={profile?.streak_dias ?? 0}
+        streak={streakAtivo(profile?.streak_dias ?? 0, profile?.ultima_atividade ?? null)}
         xp={profile?.pontos_totais ?? 0}
         loading={profileLoading && !profile}
       />
