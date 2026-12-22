@@ -257,7 +257,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           password,
           options: {
             data: { nome: nomeLimpo },
-            emailRedirectTo: window.location.origin,
+            // No GitHub Pages o app vive em /pwa-missao-pmpe2026/; o link do e-mail
+            // precisa voltar para a mesma base (na raiz, em dev, continua "/").
+            emailRedirectTo: new URL(import.meta.env.BASE_URL, window.location.origin).toString(),
           },
         })
 
