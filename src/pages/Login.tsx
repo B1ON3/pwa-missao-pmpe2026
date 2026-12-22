@@ -381,7 +381,7 @@ export default function Login() {
               <Star className="h-3 w-3 fill-current" aria-hidden="true" />
             </div>
             <p className="text-[13px] leading-relaxed text-zinc-300">
-              Criado por Bione e Duda para fardarem juntos no final da missão. O único objetivo:
+              Criado para Mateus Bione e Duda Rodrigues fardarem juntos no final do proximo ano. O único objetivo:
               irmãos de farda.
             </p>
           </footer>

@@ -655,8 +655,8 @@ export default function Perfil() {
           className="h-9 w-9 rounded-xl opacity-90"
         />
         <p className="text-[13px] leading-relaxed text-zinc-300">
-          Criado por Bione e Duda para fardarem juntos no final da missão. O único objetivo: irmãos
-          de farda.
+          Criado para Mateus Bione e Duda Rodrigues fardarem juntos no final do proximo ano. O único objetivo:
+            irmãos de farda.
         </p>
         <p className="text-[10px] font-semibold tracking-[0.2em] text-zinc-600 uppercase">
           Missão PMPE 2026 • Rumo à farda
